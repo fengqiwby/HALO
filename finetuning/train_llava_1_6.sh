@@ -1,0 +1,23 @@
+CUDA_VISIBLE_DEVICES=0,1 llamafactory-cli train \
+    --stage sft \
+    --do_train \
+    --model_name_or_path /data/wby/models/LLaVA/llava-hf/llava-v1.6-vicuna-7b-hf \
+    --dataset hallucination_v5 \
+    --dataset_dir ./data \
+    --template llava_next \
+    --finetuning_type lora \
+    --lora_target q_proj,v_proj,k_proj,o_proj,gate_proj,up_proj,down_proj \
+    --output_dir saves/llava1.6/lora/sft_v5_recall_boost \
+    --overwrite_output_dir \
+    --per_device_train_batch_size 1 \
+    --gradient_accumulation_steps 8 \
+    --learning_rate 5e-5 \
+    --num_train_epochs 10.0 \
+    --logging_steps 1 \
+    --save_strategy "epoch" \
+    --warmup_ratio 0.1 \
+    --fp16 \
+    --report_to none \
+    --ddp_timeout 180000000 \
+    --gradient_checkpointing True \
+    2>&1 | Your_train.log

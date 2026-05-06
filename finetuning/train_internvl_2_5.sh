@@ -1,0 +1,17 @@
+CUDA_VISIBLE_DEVICES=0,1 swift sft \
+    --model /data/wby/models/OpenGVLab/InternVL2_5-8B \
+    --dataset /data/wby/LLaMA-Factory/data/hallucination_v6_final_combined.json \
+    --train_type lora \
+    --template internvl2_5 \
+    --output_dir output/internvl_v6_final \
+    --learning_rate 2e-5 \
+    --num_train_epochs 10 \
+    --per_device_train_batch_size 1 \
+    --gradient_accumulation_steps 8 \
+    --target_modules all-linear \
+    --gradient_checkpointing true \
+    --fp16 true \
+    --bf16 false \
+    --save_total_limit 1 \
+    --ddp_timeout 180000000 \
+    --dataloader_num_workers 2

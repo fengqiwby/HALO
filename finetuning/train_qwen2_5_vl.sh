@@ -1,0 +1,22 @@
+CUDA_VISIBLE_DEVICES=0,1 llamafactory-cli train \
+    --stage sft \
+    --do_train \
+    --model_name_or_path /data/wby/models/Qwen/Qwen2.5-VL-7B-Instruct \
+    --dataset hallucination_unified \
+    --dataset_dir ./data \
+    --template qwen2_vl \
+    --finetuning_type lora \
+    --lora_target q_proj,v_proj,c_attn,attn.in_proj,w1,w2,mlp.c_fc,mlp.c_proj \
+    --output_dir saves/qwen2.5_vl/lora/sft_v3_dual_gpu \
+    --overwrite_output_dir \
+    --per_device_train_batch_size 2 \
+    --gradient_accumulation_steps 4 \
+    --learning_rate 1e-4 \
+    --num_train_epochs 10.0 \
+    --logging_steps 1 \
+    --save_strategy "epoch" \
+    --warmup_ratio 0.1 \
+    --fp16 \
+    --report_to none \
+    --ddp_timeout 180000000 \
+    2>&1 | Your_train.log
